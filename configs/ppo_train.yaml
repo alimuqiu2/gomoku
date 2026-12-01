@@ -1,0 +1,185 @@
+version: 1
+iterations: 2000
+seed: 20260805
+device: auto
+precision: bf16
+
+base_config: configs/default.yaml
+
+training:
+  # 1=self-play, 2=model vs search, 3=model opening then search,
+  # 4=self-play with terminal-only sparse rewards and forbidden rules disabled,
+  # 5=self-play with the configured full-depth search teacher on both sides,
+  # 6=tensorized PUCT self-play with FIFO replay.
+  mode: 4
+  # Reporting groups: self-play=145, versus-search/hybrid=23; mode6 is MCTS.
+
+modes:
+  "1": {}
+  "2":
+    num_envs_per_color: 256
+    ppo_minibatch_size: 1024
+  "3":
+    num_envs_per_color: 256
+    ppo_minibatch_size: 1024
+  "4": {}
+  "5":
+    num_envs_per_color: 256
+    ppo_minibatch_size: 1024
+    supervision_enabled: true
+  "6": {}
+
+self_play:
+  # Modes 1/4/5 normally train only the designated learner side. When enabled,
+  # both color chains from every self-play game become learner transitions.
+  collect_both_players: false
+
+rules:
+  forbidden_enabled: false
+  forbidden_black_value_weight: 0.8
+  normal_black_value_weight: 1.0
+
+environment:
+  # Black and white each receive this many environments: 2048*2=4096 total.
+  num_envs_per_color: 8192
+  # null means one policy/critic inference call may consume every active env.
+  policy_inference_batch_size: null
+  rollout_max_stones: 128
+  board_size: 15
+  win_length: 5
+
+opponent:
+  depth: 3
+  topk_by_height: [8, 3, 1, 1, 1, 1, 1, 1]
+  candidate_radius: 2
+  candidate_pooling: true
+  counterfactual_priority: true
+  counterfactual_priority_length: 8
+  expert_mode: false
+  # null resolves to the total number of black+white environments.
+  parallel_roots: null
+
+mode3:
+  # Search replaces the model opponent once 20 stones are on the board.
+  switch_stones: 20
+
+supervision:
+  enabled: false
+  # Modes 1/4 use the annealed coefficient below. Modes 2/3/5 use this fixed CE coefficient.
+  replay_coefficient: 1.0
+  coefficient: 0.1
+  coefficient_minimum: 0.0
+  coefficient_anneal_iterations: 100
+  # Replay is used by modes 2/3/5; modes 1/4 supervise current transitions.
+  buffer_capacity: 65536
+  minibatch_size: 4096
+  epochs: 1
+  epsilon: 0.05
+  epsilon_minimum: 0.008
+  epsilon_anneal_iterations: 100
+  teacher_policy: softmax
+  temperature:
+    initial: 10.0
+    minimum: 0.00000001
+    anneal_iterations: 100
+
+search_temperature:
+  policy: softmax
+  initial: 10.0
+  minimum: 0.00000001
+  anneal_iterations: 100
+
+global_evaluation:
+  # Runs after a synchronized checkpoint on every 100th global iteration.
+  interval: 100
+  games_per_color: 50
+
+features:
+  schema: gomoku_ppo_20ch_v1
+  input_channels: 20
+  d4_probability: 0.5
+
+reward:
+  value_limit: 100000
+  terminal_win: 1.0
+  terminal_loss: -1.0
+  draw: 0.0
+
+ppo:
+  # This switch controls PPO only in modes 2/3/5. Modes 1/4 always resolve it on
+  # unless both trainable loss coefficients are non-positive.
+  enabled: true
+  actor_loss_coefficient: 1.0
+  critic_loss_coefficient: 1.0
+  gamma: 1.0
+  gae_lambda: 0.90
+  actor_epochs: 2
+  critic_epochs: 2
+  minibatch_size: 8192
+  clip_ratio: 0.10
+  value_clip: 0.20
+  huber_delta: 1.0
+  max_grad_norm: 1.0
+  normalize_advantage_by_color: true
+  entropy_initial: 0.001
+  entropy_final: 0.000000000001
+  entropy_decay_iterations: 200
+  kl_limits:
+    enabled: true
+    soft_limit: 0.01
+    hard_limit: 1.0
+
+mcts:
+  num_envs: 256
+  simulations: 500
+  c_puct: 1.5
+  # U = c_puct * P * (N_parent + optional_one)^exponent / (1 + N_edge).
+  add_one_to_parent_visits: true
+  parent_visit_exponent: 0.5
+  q_to_win_rate: true
+  q_win_rate_coefficient: 3.0
+  candidate_radius: 2
+  candidate_pooling: true
+  sampling_temperature:
+    initial: 10.0
+    minimum: 0.00000001
+    anneal_iterations: 100
+  learning_temperature: 1.0
+  buffer_capacity: 65536
+  minibatch_size: 512
+  actor_epochs: 2
+  critic_epochs: 2
+  actor_loss_coefficient: 1.0
+  critic_loss_coefficient: 1.0
+  entropy_coefficient: 0.0
+  max_grad_norm: 1.0
+
+optimizer:
+  actor_lr: 0.0001
+  critic_lr: 0.0001
+  actor_lr_min: 0.00001
+  critic_lr_min: 0.00001
+  hold_iterations: 500
+  betas: [0.9, 0.999]
+  eps: 0.00000001
+  weight_decay: 0.000001
+
+checkpoint:
+  root: checkpoints/ppo_warmup
+  save_every: 100
+  auto_resume: true
+  resume_path: null
+
+logging:
+  root: logs/ppo_warmup
+  print_every: 1
+  run_log_every: 100
+
+swanlab:
+  enabled: false
+  mode: online
+  logdir: swanlog/gomoku_ppo_warmup
+  project: gomoku
+  experiment_name: gomoku-policy-six-mode
+  description: Shared-checkpoint PPO and tensor-PUCT self-play training
+  tags: [gomoku, ppo, mcts, self-play, counterfactual-search, 5090]

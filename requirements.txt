@@ -1,0 +1,5 @@
+numpy>=1.24
+PyYAML>=6.0
+swanlab>=0.4
+torch>=2.1
+pytest>=8.0

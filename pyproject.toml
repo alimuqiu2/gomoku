@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gomoku-baseline"
+version = "0.1.0"
+description = "Parallel Gomoku heuristic evaluator and progressive minimax baseline"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "PyYAML>=6.0",
+    "swanlab>=0.4",
+    "torch>=2.1",
+]
+
+[project.scripts]
+gomoku-evaluate = "gomoku.evaluate:main"
+gomoku-gui = "gomoku.gui:main"
+gomoku-benchmark = "gomoku.benchmark:main"
+gomoku-search-benchmark = "gomoku.search_benchmark:main"
+gomoku-ppo-train = "gomoku.ppo_train:main"
+
+[tool.setuptools.packages.find]
+include = ["gomoku*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
