@@ -1,0 +1,173 @@
+{
+  "arch": "GomokuMixNNUE-V3-Q16 (C=32 INT16 L1/L2-cache-resident + L1/L2 acc + EMA)",
+  "data": [
+    "E:\\gomoku\\gemini_strategy\\data\\gen1.bin",
+    "E:\\gomoku\\gemini_strategy\\data\\gen2.bin",
+    "E:\\gomoku\\gemini_strategy\\data\\gen3.bin"
+  ],
+  "total_samples": 759741,
+  "params": 225026,
+  "best_val_v": 0.53316,
+  "history": [
+    {
+      "epoch": 1,
+      "train_v": 0.56102,
+      "val_v": 0.54479,
+      "val_out_bce": 0.56426,
+      "val_out_acc": 0.733,
+      "val_pol_top1": 0.3949,
+      "val_pol_top3": 0.6706,
+      "elapsed_s": 74.3
+    },
+    {
+      "epoch": 2,
+      "train_v": 0.53505,
+      "val_v": 0.53727,
+      "val_out_bce": 0.55212,
+      "val_out_acc": 0.7427,
+      "val_pol_top1": 0.405,
+      "val_pol_top3": 0.6773,
+      "elapsed_s": 146.9
+    },
+    {
+      "epoch": 3,
+      "train_v": 0.52619,
+      "val_v": 0.53501,
+      "val_out_bce": 0.54716,
+      "val_out_acc": 0.7459,
+      "val_pol_top1": 0.4071,
+      "val_pol_top3": 0.6805,
+      "elapsed_s": 220.7
+    },
+    {
+      "epoch": 4,
+      "train_v": 0.52158,
+      "val_v": 0.53385,
+      "val_out_bce": 0.54449,
+      "val_out_acc": 0.7481,
+      "val_pol_top1": 0.4095,
+      "val_pol_top3": 0.6851,
+      "elapsed_s": 294.3
+    },
+    {
+      "epoch": 5,
+      "train_v": 0.51773,
+      "val_v": 0.53358,
+      "val_out_bce": 0.54321,
+      "val_out_acc": 0.7491,
+      "val_pol_top1": 0.4113,
+      "val_pol_top3": 0.6835,
+      "elapsed_s": 368.5
+    },
+    {
+      "epoch": 6,
+      "train_v": 0.5151,
+      "val_v": 0.53349,
+      "val_out_bce": 0.54251,
+      "val_out_acc": 0.7502,
+      "val_pol_top1": 0.4115,
+      "val_pol_top3": 0.6839,
+      "elapsed_s": 441.7
+    },
+    {
+      "epoch": 7,
+      "train_v": 0.51263,
+      "val_v": 0.53328,
+      "val_out_bce": 0.54185,
+      "val_out_acc": 0.7511,
+      "val_pol_top1": 0.4123,
+      "val_pol_top3": 0.6842,
+      "elapsed_s": 515.2
+    },
+    {
+      "epoch": 8,
+      "train_v": 0.51074,
+      "val_v": 0.53356,
+      "val_out_bce": 0.54156,
+      "val_out_acc": 0.7504,
+      "val_pol_top1": 0.4129,
+      "val_pol_top3": 0.6848,
+      "elapsed_s": 588.4
+    },
+    {
+      "epoch": 9,
+      "train_v": 0.50884,
+      "val_v": 0.53316,
+      "val_out_bce": 0.54043,
+      "val_out_acc": 0.7509,
+      "val_pol_top1": 0.4123,
+      "val_pol_top3": 0.6844,
+      "elapsed_s": 672.2
+    },
+    {
+      "epoch": 10,
+      "train_v": 0.50739,
+      "val_v": 0.53367,
+      "val_out_bce": 0.54076,
+      "val_out_acc": 0.7519,
+      "val_pol_top1": 0.4139,
+      "val_pol_top3": 0.686,
+      "elapsed_s": 748.7
+    },
+    {
+      "epoch": 11,
+      "train_v": 0.50591,
+      "val_v": 0.53386,
+      "val_out_bce": 0.54008,
+      "val_out_acc": 0.7528,
+      "val_pol_top1": 0.4142,
+      "val_pol_top3": 0.6854,
+      "elapsed_s": 827.2
+    },
+    {
+      "epoch": 12,
+      "train_v": 0.50482,
+      "val_v": 0.53386,
+      "val_out_bce": 0.54014,
+      "val_out_acc": 0.7534,
+      "val_pol_top1": 0.4142,
+      "val_pol_top3": 0.6854,
+      "elapsed_s": 906.6
+    },
+    {
+      "epoch": 13,
+      "train_v": 0.50384,
+      "val_v": 0.53438,
+      "val_out_bce": 0.54048,
+      "val_out_acc": 0.7532,
+      "val_pol_top1": 0.4145,
+      "val_pol_top3": 0.6849,
+      "elapsed_s": 986.5
+    },
+    {
+      "epoch": 14,
+      "train_v": 0.50291,
+      "val_v": 0.5347,
+      "val_out_bce": 0.54037,
+      "val_out_acc": 0.7533,
+      "val_pol_top1": 0.4149,
+      "val_pol_top3": 0.6862,
+      "elapsed_s": 1058.1
+    },
+    {
+      "epoch": 15,
+      "train_v": 0.50235,
+      "val_v": 0.53469,
+      "val_out_bce": 0.54026,
+      "val_out_acc": 0.7536,
+      "val_pol_top1": 0.4156,
+      "val_pol_top3": 0.6851,
+      "elapsed_s": 1131.0
+    },
+    {
+      "epoch": 16,
+      "train_v": 0.50195,
+      "val_v": 0.53489,
+      "val_out_bce": 0.54057,
+      "val_out_acc": 0.7537,
+      "val_pol_top1": 0.4147,
+      "val_pol_top3": 0.6853,
+      "elapsed_s": 1202.7
+    }
+  ]
+}

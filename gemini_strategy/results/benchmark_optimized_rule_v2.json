@@ -1,0 +1,50 @@
+[
+  {
+    "suite": "OptRule_v2(d3 [8,3,1] GPU) vs OrigRule(d3 [8,3,1] GPU) [32g diverse]",
+    "games": 32,
+    "a_wins": 19,
+    "b_wins": 13,
+    "draws": 0,
+    "a_score_rate": 0.5938,
+    "a_as_black": "12W-4L-0D",
+    "a_as_white": "7W-9L-0D",
+    "mean_stones": 25.09,
+    "a_ms_per_move": 105.15,
+    "b_ms_per_move": 138.13,
+    "a_vcf_hits": 30,
+    "peak_vram_alloc_mb": 663.7,
+    "elapsed_seconds": 85.96
+  },
+  {
+    "suite": "OptRule_v2(d4 [8,4,3,1] GPU) vs OrigRule(d3 [8,3,1] GPU) [32g diverse]",
+    "games": 32,
+    "a_wins": 25,
+    "b_wins": 7,
+    "draws": 0,
+    "a_score_rate": 0.7812,
+    "a_as_black": "14W-2L-0D",
+    "a_as_white": "11W-5L-0D",
+    "mean_stones": 24.72,
+    "a_ms_per_move": 315.55,
+    "b_ms_per_move": 146.42,
+    "a_vcf_hits": 32,
+    "peak_vram_alloc_mb": 664.2,
+    "elapsed_seconds": 161.3
+  },
+  {
+    "suite": "OptRule_v2(d4 [8,4,3,1] GPU) vs Gemini(15ms CPU) [32g diverse]",
+    "games": 32,
+    "a_wins": 4,
+    "b_wins": 28,
+    "draws": 0,
+    "a_score_rate": 0.125,
+    "a_as_black": "3W-13L-0D",
+    "a_as_white": "1W-15L-0D",
+    "mean_stones": 32.5,
+    "a_ms_per_move": 367.28,
+    "b_ms_per_move": 7.98,
+    "a_vcf_hits": 11,
+    "peak_vram_alloc_mb": 664.3,
+    "elapsed_seconds": 175.0
+  }
+]

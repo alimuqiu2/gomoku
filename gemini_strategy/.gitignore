@@ -1,0 +1,17 @@
+# Self-play binary training dumps (~255 MB)
+data/
+
+# Local compiled binaries & temporary build artifacts
+*.dll
+*.exe
+*.so
+*.o
+_build_tmp/
+
+# Keep only the final champion INT16 NNUE weights (440 KB) & training metadata
+models/*
+!models/nnue_v3_gen3_q16.bin
+!models/nnue_v3_gen3_q16.json
+
+__pycache__/
+*.py[cod]

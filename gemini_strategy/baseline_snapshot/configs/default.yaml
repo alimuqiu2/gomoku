@@ -1,0 +1,87 @@
+game:
+  board_size: 15
+  win_length: 5
+
+evaluator:
+  checkpoint: fake_cnn/pattern_net.pt
+  device: auto
+  defense_weight: 1.0
+  bonus_coefficient: 1.0
+  selection_policy: min_valuable
+  inference_batch_size: 8192
+  reserve_gpu_memory_gb: 1.0
+  value_limit: 100000
+
+rules:
+  forbidden_enabled: false
+  forbidden_black_value_weight: 0.8
+  normal_black_value_weight: 1.0
+
+search:
+  # Tournament-selected counterfactual profile: slightly stronger than the
+  # former depth-2 [10,4,...] default while remaining much cheaper than [10,4]
+  # at depth 3.
+  depth: 3
+  topk_by_height: [8, 3, 1, 1, 1, 1, 1, 1]
+  candidate_radius: 2
+  parallel_roots: 1
+  random_tiebreak: true
+  candidate_pooling: true
+  counterfactual_priority: true
+  counterfactual_priority_length: 8
+  expert_mode: false
+  expert_depth: 8
+  expert_topk_by_height: [20, 10, 4, 4, 2, 2, 1, 1]
+  alpha_beta_expected_prune_rate: 0.59
+  alpha_beta_average_legal_moves: 200
+  seed: 42
+
+puct:
+  # Balanced single-position profile; puct_benchmark.py can sweep alternatives.
+  simulations: 96
+  c_puct: 1.5
+  add_one_to_parent_visits: true
+  parent_visit_exponent: 0.5
+  q_to_win_rate: true
+  q_win_rate_coefficient: 3.0
+  potential_scale: 30000
+  # absolute is standard zero-sum MCTS backup; incremental remains available.
+  value_mode: absolute
+  prior_temperature: 1.0
+  prior_pseudocount: 0.5
+  reply_prior_pseudocount: 2.0
+  terminal_prior_pseudocount: 4.0
+  # Select this many leaves against virtual statistics, then probe them in one
+  # packed evaluator call. Larger values improve GPU occupancy with mild
+  # same-wave stale-value bias.
+  leaf_batch_size: 16
+  virtual_visit: 1
+  virtual_loss: 0.05
+  reply_probe_topk: 2
+  reply_probe_width: 8
+  reply_probe_root_only: true
+  # Retain only the strongest probe edges so 96 visits form a useful deep tree.
+  max_actions: 24
+  candidate_radius: 2
+  candidate_pooling: true
+  parallel_roots: 32
+  random_tiebreak: true
+  seed: 43
+
+evaluation:
+  games_per_color: 500
+  parallel_games: 32
+  player_a: rule
+  player_b: random
+  seed: 1234
+
+gui:
+  cell_size: 36
+  ai_delay_ms: 350
+  # null selects the checkpoint with the greatest iteration number below.
+  model_directory: models
+  model_checkpoint: null
+  model_sampling: true
+  model_temperature: 1.0
+  # null gives every new GUI game a fresh random seed; an integer is repeatable.
+  model_seed: null

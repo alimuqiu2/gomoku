@@ -1,0 +1,40 @@
+[
+  {
+    "suite": "FinalChampion(6T + CFDef, 50ms) vs Gemini v2 (1T 50ms) [64g]",
+    "games": 64,
+    "a_wins": 35,
+    "b_wins": 29,
+    "draws": 0,
+    "a_score_rate": 0.5469,
+    "a_as_black": "27W-5L-0D",
+    "a_as_white": "8W-24L-0D",
+    "mean_stones": 36.27,
+    "a_ms_per_move": 26.82,
+    "b_ms_per_move": 25.39,
+    "a_mean_depth": 4.55,
+    "a_mean_nodes": 69239.4,
+    "a_vcf_hits": 38,
+    "a_vct_hits": 0,
+    "a_cf_hits": 111,
+    "elapsed_seconds": 56.07
+  },
+  {
+    "suite": "FinalChampion(6T + CFDef, 50ms) vs OrigRule (d3 [8,3,1] GPU) [32g]",
+    "games": 32,
+    "a_wins": 30,
+    "b_wins": 2,
+    "draws": 0,
+    "a_score_rate": 0.9375,
+    "a_as_black": "16W-0L-0D",
+    "a_as_white": "14W-2L-0D",
+    "mean_stones": 27.62,
+    "a_ms_per_move": 27.52,
+    "b_ms_per_move": 176.29,
+    "a_mean_depth": 4.82,
+    "a_mean_nodes": 60060.5,
+    "a_vcf_hits": 22,
+    "a_vct_hits": 0,
+    "a_cf_hits": 9,
+    "elapsed_seconds": 79.54
+  }
+]
